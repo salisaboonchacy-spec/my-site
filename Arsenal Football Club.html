@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arsenal Football Club</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;800&family=Oswald:wght@600;700&display=swap">
+<style>
+/* ===== ตั้งค่ารูปภาพและสีที่นี่ (เปลี่ยน path ได้เลย) =====
+   รูปหน้าแรก: แก้ --img-hero
+   รูปผู้เล่น: แก้ style="--photo:url('images/ชื่อไฟล์.jpg')" ในแต่ละการ์ด
+   ถ้าไม่มีรูป จะแสดงพื้นหลังสีพร้อมเบอร์เสื้อแทน */
+:root{--red:#EF0107;--navy:#063672;--gold:#9C824A;
+--img-hero:url('images/emirates.jpg');
+--bg:#fff;--surf:#f3f4f8;--tx:#14213d;--mu:#566078;--ln:#dde1ea;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1325;--surf:#131f38;--tx:#eef1f8;--mu:#a4aec6;--ln:#24324f}}
+:root[data-theme="dark"]{--bg:#0a1325;--surf:#131f38;--tx:#eef1f8;--mu:#a4aec6;--ln:#24324f}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font:400 1rem/1.7 'Noto Sans Thai',system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--red);z-index:10}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--red);color:#fff}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
+.logo{font:700 1.5rem Oswald,sans-serif;letter-spacing:.06em;text-decoration:none;flex:none}
+nav{overflow-x:auto;margin-left:auto}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:8px 14px;border-radius:6px;text-decoration:none;font-weight:600;white-space:nowrap}
+nav a:hover{background:rgba(255,255,255,.18)}
+.hero{color:#fff;background:linear-gradient(135deg,rgba(239,1,7,.9),rgba(110,0,4,.88)),var(--img-hero) center/cover,var(--red);padding:72px 0 64px}
+.hero h1{font:700 clamp(3.6rem,15vw,9.5rem)/.9 Oswald,sans-serif;margin:0 0 20px;letter-spacing:.02em}
+.hero p{max-width:34rem;font-size:1.15rem;margin:0 0 28px}
+.btn{display:inline-block;padding:12px 24px;font-weight:800;text-decoration:none;border:2px solid #fff;margin:0 10px 10px 0}
+.btn.fill{background:#fff;color:var(--red)}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.facts{display:flex;flex-wrap:wrap;gap:32px;margin:36px 0 0;padding:0;list-style:none}
+.facts b{display:block;font:700 2.6rem/1 Oswald,sans-serif}
+.facts span{font-size:.95rem;opacity:.9}
+section{padding:64px 0}
+section.alt{background:var(--surf)}
+h2{font:700 2.2rem/1.2 Oswald,'Noto Sans Thai',sans-serif;margin:0 0 8px;padding-left:14px;border-left:6px solid var(--red)}
+.lead{color:var(--mu);margin:0 0 32px;max-width:40rem}
+.tl{border-left:3px solid var(--red);margin-left:6px}
+.t{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:0 0 28px 20px;position:relative}
+.t::before{content:"";position:absolute;left:-10px;top:8px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:4px solid var(--red)}
+.t time{font:700 1.5rem Oswald,sans-serif;color:var(--red)}
+.t h3{margin:0 0 4px;font-size:1.15rem}.t p{margin:0 0 6px}
+details summary{cursor:pointer;color:var(--navy);font-weight:600;padding:2px 0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) details summary{color:#9db8ea}}
+:root[data-theme="dark"] details summary{color:#9db8ea}
+details[open] summary{margin-bottom:6px}
+details p{color:var(--mu);margin:0}
+h3.pos{margin:36px 0 14px;font-size:1.2rem;color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.p{position:relative;aspect-ratio:3/4;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;
+background:var(--photo,none) center/cover,linear-gradient(160deg,var(--red),#5a0003);border-bottom:5px solid var(--gold)}
+.p::before{content:attr(data-n);position:absolute;top:-6px;right:8px;font:700 4.4rem/1 Oswald,sans-serif;opacity:.28}
+.p::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.p b,.p small{position:relative;z-index:1;line-height:1.3}
+.p small{opacity:.9}
+.honours{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.h{background:var(--bg);border:1px solid var(--ln);border-top:6px solid var(--red);padding:20px}
+.h:nth-child(even){border-top-color:var(--navy)}
+.h b{display:block;font:700 3.2rem/1 Oswald,sans-serif;color:var(--red)}
+.h span{display:block;font-weight:600;margin-bottom:8px}
+.recent{margin-top:32px;padding:22px;background:var(--navy);color:#fff}
+.recent h3{margin:0 0 8px}.recent ul{margin:0;padding-left:1.2rem}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.links a{padding:10px 18px;border:2px solid var(--red);font-weight:600;text-decoration:none}
+.links a:hover{background:var(--red);color:#fff}
+footer{background:var(--navy);color:#dfe6f5;padding:28px 0;font-size:.9rem}
+footer p{margin:0 0 4px}
+@media (max-width:560px){.t{grid-template-columns:1fr;gap:0}header .wrap{gap:8px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#home">ARSENAL</a>
+  <nav aria-label="เมนูหลัก"><ul>
+   <li><a href="#home">หน้าแรก</a></li>
+   <li><a href="#history">ประวัติสโมสร</a></li>
+   <li><a href="#squad">ผู้เล่น</a></li>
+   <li><a href="#honours">ผลงาน</a></li>
+   <li><a href="#links">อ่านเพิ่มเติม</a></li>
+  </ul></nav>
+ </div>
+</header>
+
+<main>
+<div class="hero" id="home">
+ <div class="wrap">
+  <h1>Arsenal</h1>
+  <p>สโมสรฟุตบอลจากลอนดอนเหนือ ฉายา “เดอะ กันเนอร์ส” ก่อตั้งปี 1886 เจ้าของสนามเอมิเรตส์ และแชมป์พรีเมียร์ลีกฤดูกาล 2025–26</p>
+  <a class="btn fill" href="#squad">ดูรายชื่อผู้เล่น</a><a class="btn" href="#history">อ่านประวัติสโมสร</a>
+  <ul class="facts">
+   <li><b>14</b><span>แชมป์ลีกสูงสุด</span></li>
+   <li><b>14</b><span>แชมป์เอฟเอคัพ</span></li>
+   <li><b>49</b><span>นัดไร้พ่ายในลีก สถิติสโมสร</span></li>
+  </ul>
+ </div>
+</div>
+
+<section id="history"><div class="wrap">
+ <h2>ประวัติสโมสร</h2>
+ <p class="lead">จากทีมของคนงานโรงงานอาวุธ สู่หนึ่งในสโมสรที่ยิ่งใหญ่ที่สุดของอังกฤษ กดอ่านเพิ่มเติมในแต่ละช่วงเวลาได้</p>
+ <div class="tl">
+  <article class="t"><time>1886</time><div><h3>ก่อตั้งสโมสร</h3><p>คนงานโรงงานอาวุธ Royal Arsenal ในวูลวิชตั้งทีมชื่อ Dial Square และเปลี่ยนเป็น Royal Arsenal ในปีเดียวกัน</p>
+   <details><summary>อ่านเพิ่มเติม</summary><p>เสื้อสีแดงของทีมมาจากชุดที่ได้รับบริจาคจากนอตติงแฮม ฟอเรสต์ ส่วนชื่อ “กันเนอร์ส” และรูปปืนใหญ่บนตราสโมสรมาจากโรงงานอาวุธแห่งนี้</p></details></div></article>
+  <article class="t"><time>1893</time><div><h3>เข้าสู่ฟุตบอลลีก</h3><p>เปลี่ยนชื่อเป็น Woolwich Arsenal และเป็นสโมสรจากทางใต้ของอังกฤษทีมแรกที่เข้าร่วมฟุตบอลลีก</p></div></article>
+  <article class="t"><time>1913</time><div><h3>ย้ายไปลอนดอนเหนือ</h3><p>ย้ายมาสนามไฮบิวรี และตัดชื่อเหลือเพียง Arsenal</p></div></article>
+  <article class="t"><time>1930s</time><div><h3>ยุคเฮอร์เบิร์ต แชปแมน</h3><p>คว้าเอฟเอคัพ 1930 เป็นถ้วยใหญ่ใบแรก และแชมป์ลีก 5 สมัยในทศวรรษนั้น</p>
+   <details><summary>อ่านเพิ่มเติม</summary><p>แชปแมนวางรากฐานการเล่นเชิงรุกและความเป็นมืออาชีพ แชมป์ลีกในช่วงนี้คือปี 1931, 1933, 1934, 1935 และ 1938</p></details></div></article>
+  <article class="t"><time>1971</time><div><h3>ดับเบิลแชมป์ครั้งแรก</h3><p>เบอร์ตี มี พาทีมคว้าทั้งแชมป์ลีกและเอฟเอคัพในฤดูกาลเดียว</p></div></article>
+  <article class="t"><time>1989</time><div><h3>ยุคจอร์จ เกรแฮม</h3><p>ชนะลิเวอร์พูล 2–0 ที่แอนฟิลด์ด้วยประตูนาทีทดเวลาของไมเคิล โธมัส คว้าแชมป์ลีกปี 1989 และปี 1991 ก่อนได้ถ้วยยุโรปคัพ วินเนอร์ส คัพ ปี 1994</p></div></article>
+  <article class="t"><time>1996–2018</time><div><h3>ยุคอาร์แซน เวนเกอร์</h3><p>ดับเบิลแชมป์ปี 1998 และ 2002 และฤดูกาล 2003–04 ที่ไร้พ่ายตลอดทั้งลีก ได้ฉายา “The Invincibles”</p>
+   <details><summary>อ่านเพิ่มเติม</summary><p>ทีมไร้พ่ายต่อเนื่อง 49 นัดในลีก ย้ายเข้าสนามเอมิเรตส์ปี 2006 และเข้าชิงแชมเปียนส์ลีกปี 2006 แต่แพ้บาร์เซโลนา 1–2 เวนเกอร์ยังพาทีมคว้าเอฟเอคัพ 7 สมัย</p></details></div></article>
+  <article class="t"><time>2019–ปัจจุบัน</time><div><h3>ยุคมิเกล อาร์เตต้า</h3><p>เอฟเอคัพ 2020 และคอมมูนิตี้ ชิลด์ ก่อนคว้าแชมป์พรีเมียร์ลีก 2025–26 หลังรอมา 22 ปี</p>
+   <details><summary>อ่านเพิ่มเติม</summary><p>ฤดูกาล 2025–26 อาร์เซนอลเข้าชิงแชมเปียนส์ลีกครั้งแรกในรอบ 20 ปี แต่แพ้ปารีส แซงต์-แชร์กแมง ในการดวลจุดโทษ และแพ้นัดชิงคาราบาวคัพ</p></details></div></article>
+ </div>
+</div></section>
+
+<section id="squad" class="alt"><div class="wrap">
+ <h2>รายชื่อผู้เล่น</h2>
+ <p class="lead">ผู้เล่นชุดใหญ่ ฤดูกาล 2026–27 ภายใต้การคุมทีมของมิเกล อาร์เตต้า (ตัวเลขคือเบอร์เสื้อ แก้ไขหรือเพิ่มผู้เล่นได้ที่ data-n)</p>
+
+ <h3 class="pos">ผู้รักษาประตู</h3>
+ <ul class="grid">
+  <li class="p" data-n="1" style="--photo:url('images/raya.jpg')"><b>David Raya</b><small>สเปน</small></li>
+  <li class="p" data-n="13" style="--photo:url('images/kepa.jpg')"><b>Kepa Arrizabalaga</b><small>สเปน</small></li>
+ </ul>
+
+ <h3 class="pos">กองหลัง</h3>
+ <ul class="grid">
+  <li class="p" data-n="2" style="--photo:url('images/saliba.jpg')"><b>William Saliba</b><small>ฝรั่งเศส</small></li>
+  <li class="p" data-n="6" style="--photo:url('images/gabriel.jpg')"><b>Gabriel Magalhães</b><small>บราซิล</small></li>
+  <li class="p" data-n="3" style="--photo:url('images/mosquera.jpg')"><b>Cristhian Mosquera</b><small>สเปน</small></li>
+  <li class="p" data-n="4" style="--photo:url('images/white.jpg')"><b>Ben White</b><small>อังกฤษ</small></li>
+  <li class="p" data-n="5" style="--photo:url('images/hincapie.jpg')"><b>Piero Hincapié</b><small>เอกวาดอร์</small></li>
+  <li class="p" data-n="12" style="--photo:url('images/timber.jpg')"><b>Jurriën Timber</b><small>เนเธอร์แลนด์</small></li>
+  <li class="p" data-n="33" style="--photo:url('images/calafiori.jpg')"><b>Riccardo Calafiori</b><small>อิตาลี</small></li>
+  <li class="p" data-n="49" style="--photo:url('images/lewis-skelly.jpg')"><b>Myles Lewis-Skelly</b><small>อังกฤษ</small></li>
+ </ul>
+
+ <h3 class="pos">กองกลาง</h3>
+ <ul class="grid">
+  <li class="p" data-n="8" style="--photo:url('images/odegaard.jpg')"><b>Martin Ødegaard</b><small>กัปตันทีม, นอร์เวย์</small></li>
+  <li class="p" data-n="41" style="--photo:url('images/rice.jpg')"><b>Declan Rice</b><small>อังกฤษ</small></li>
+  <li class="p" data-n="36" style="--photo:url('images/zubimendi.jpg')"><b>Martín Zubimendi</b><small>สเปน</small></li>
+  <li class="p" data-n="23" style="--photo:url('images/merino.jpg')"><b>Mikel Merino</b><small>สเปน</small></li>
+  <li class="p" data-n="" style="--photo:url('images/guimaraes.jpg')"><b>Bruno Guimarães</b><small>บราซิล, ย้ายเข้าใหม่</small></li>
+  <li class="p" data-n="56" style="--photo:url('images/dowman.jpg')"><b>Max Dowman</b><small>อังกฤษ</small></li>
+ </ul>
+
+ <h3 class="pos">กองหน้า</h3>
+ <ul class="grid">
+  <li class="p" data-n="7" style="--photo:url('images/saka.jpg')"><b>Bukayo Saka</b><small>อังกฤษ</small></li>
+  <li class="p" data-n="14" style="--photo:url('images/gyokeres.jpg')"><b>Viktor Gyökeres</b><small>สวีเดน</small></li>
+  <li class="p" data-n="11" style="--photo:url('images/martinelli.jpg')"><b>Gabriel Martinelli</b><small>บราซิล</small></li>
+  <li class="p" data-n="10" style="--photo:url('images/eze.jpg')"><b>Eberechi Eze</b><small>อังกฤษ</small></li>
+  <li class="p" data-n="20" style="--photo:url('images/madueke.jpg')"><b>Noni Madueke</b><small>อังกฤษ</small></li>
+ </ul>
+</div></section>
+
+<section id="honours"><div class="wrap">
+ <h2>ผลงานตั้งแต่อดีตถึงปัจจุบัน</h2>
+ <p class="lead">ถ้วยรางวัลสำคัญของสโมสร กด “ดูปีที่ชนะ” เพื่อดูรายละเอียด</p>
+ <div class="honours">
+  <article class="h"><b>14</b><span>แชมป์ลีกสูงสุดของอังกฤษ</span><details><summary>ดูปีที่ชนะ</summary><p>1930–31, 1932–33, 1933–34, 1934–35, 1937–38, 1947–48, 1952–53, 1970–71, 1988–89, 1990–91, 1997–98, 2001–02, 2003–04, 2025–26</p></details></article>
+  <article class="h"><b>14</b><span>เอฟเอคัพ</span><details><summary>ดูปีที่ชนะ</summary><p>1930, 1936, 1950, 1971, 1979, 1993, 1998, 2002, 2003, 2005, 2014, 2015, 2017, 2020</p></details></article>
+  <article class="h"><b>2</b><span>ลีกคัพ</span><details><summary>ดูปีที่ชนะ</summary><p>1986–87, 1992–93</p></details></article>
+  <article class="h"><b>17+</b><span>คอมมูนิตี้ ชิลด์</span><details><summary>รายละเอียด</summary><p>นับถึงปี 2023 อาจมีเพิ่มในปีล่าสุด แก้ตัวเลขได้ตามข้อมูลทางการ</p></details></article>
+  <article class="h"><b>1</b><span>ยุโรเปียน คัพ วินเนอร์ส คัพ</span><details><summary>ดูปีที่ชนะ</summary><p>1993–94</p></details></article>
+  <article class="h"><b>1</b><span>อินเตอร์-ซิตี้ส์ แฟร์ส คัพ</span><details><summary>ดูปีที่ชนะ</summary><p>1969–70</p></details></article>
+ </div>
+ <div class="recent">
+  <h3>ฤดูกาล 2025–26 ล่าสุด</h3>
+  <ul>
+   <li>แชมป์พรีเมียร์ลีก (แชมป์ลีกสมัยที่ 14)</li>
+   <li>รองแชมป์แชมเปียนส์ลีก แพ้ปารีส แซงต์-แชร์กแมง ในการดวลจุดโทษ</li>
+   <li>รองแชมป์คาราบาวคัพ และตกรอบ 8 ทีมสุดท้ายเอฟเอคัพ</li>
+  </ul>
+ </div>
+</div></section>
+
+<section id="links" class="alt"><div class="wrap">
+ <h2>อ่านเพิ่มเติม</h2>
+ <p class="lead">ข่าว ตารางแข่ง และข้อมูลทางการของสโมสร</p>
+ <div class="links">
+  <a href="https://www.arsenal.com" target="_blank" rel="noopener">เว็บไซต์ทางการ Arsenal.com</a>
+  <a href="https://en.wikipedia.org/wiki/Arsenal_F.C." target="_blank" rel="noopener">ประวัติสโมสรบน Wikipedia</a>
+  <a href="https://www.premierleague.com/clubs/1/Arsenal/overview" target="_blank" rel="noopener">สถิติบน Premier League</a>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <p>เว็บไซต์แฟนคลับที่ไม่เป็นทางการ ข้อมูลล่าสุด พฤศจิกายน 2026</p>
+ <p>รายชื่อผู้เล่นและเบอร์เสื้อเปลี่ยนได้ระหว่างฤดูกาล ควรตรวจสอบกับเว็บไซต์ทางการ</p>
+</div></footer>
+</body>
+</html>
